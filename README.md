@@ -39,10 +39,10 @@ docker compose up -d --build
 
 <div dir="ltr">
 
-
-docker compose run --rm --no-deps -e DB_CONNECTION=mysql -e DB_DATABASE=:memory: \
+```bash
+docker compose run --rm --no-deps -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: \
   -e CACHE_STORE=array -e QUEUE_CONNECTION=sync app php artisan test
-
+```
 
 </div>
 
@@ -66,6 +66,7 @@ docker compose up -d --build
 <div dir="rtl">
 
 ## تصمیمات معماری
+
 - **همزمانی:** از `SELECT ... FOR UPDATE` روی ردیف محصول استفاده شده است. شمارش و ثبت رزرو داخل یک تراکنش انجام می‌شود. ترتیب قفل‌ها همیشه «محصول و بعد رزرو» است.
 - **چرا قفل دیتابیس و نه Redis:** منبع حقیقت و قفل در یک جا هستند و مشکل انقضای قفل توزیع‌شده پیش نمی‌آید. هزینه‌اش این است که خریداران یک محصول پشت سر هم پردازش می‌شوند. در ترافیک بسیار بالا می‌توان یک شمارنده اتمیک Redis یا صف ورودی جلوی آن گذاشت.
 - **انقضا:** اعتبار رزرو همیشه با `expires_at` سنجیده می‌شود. تأخیر یا توقف Scheduler باعث فروش اشتباه نمی‌شود و Command فقط وضعیت و کش را به‌روز می‌کند.
@@ -74,6 +75,7 @@ docker compose up -d --build
 - **لایه‌ها:** Controller، سپس Service، سپس Eloquent. لایه Repository در این اندازه از پروژه اضافه نشد.
 
 ## فرض‌ها و محدودیت‌ها
+
 - احراز هویت در صورت تسک نبود، پس `user_id` از بدنه درخواست خوانده می‌شود. در محیط واقعی باید از Sanctum استفاده شود.
 - هر کاربر می‌تواند چند رزرو فعال داشته باشد، چون محدودیتی خواسته نشده بود.
 - برای Production باید Nginx و PHP-FPM جایگزین `artisan serve` شوند و Rate Limit و Idempotency-Key اضافه شود.
