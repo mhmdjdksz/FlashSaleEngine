@@ -12,7 +12,6 @@
 
 ```bash
 <<<<<<< HEAD
-bash setup.sh                 # فقط بار اول
 =======
 >>>>>>> 53471d0b5ae624f0436c1668ba97669a45093b93
 docker compose up -d --build
